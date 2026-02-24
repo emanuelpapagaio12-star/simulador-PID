@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador OMRON E5CC | PID Control</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Roboto+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Controller Side -->
+        <div class="controller-wrapper">
+            <div class="controller">
+                <div class="brand">
+                    OMRON
+                    <span class="model">E5CC</span>
+                </div>
+
+                <div class="display-panel">
+                    <div class="pv-group">
+                        <span class="label pv-label">PV</span>
+                        <div id="pv-display" class="display-value pv-value">25.0</div>
+                    </div>
+                    <div class="sv-group">
+                        <span class="label sv-label">SV</span>
+                        <div id="sv-display" class="display-value sv-value">100.0</div>
+                    </div>
+
+                    <div class="indicators">
+                        <div id="ind-out1" class="indicator out1">OUT1</div>
+                        <div id="ind-out2" class="indicator out2">OUT2</div>
+                        <div id="ind-alm1" class="indicator alm1">ALM1</div>
+                        <div id="ind-alm2" class="indicator alm2">ALM2</div>
+                        <div id="ind-tune" class="indicator tune">TUNE</div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="btn-level" class="btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4 11h16v2H4z" />
+                        </svg>
+                        <span class="btn-label">Level</span>
+                    </button>
+                    <button id="btn-mode" class="btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm-7.3 4.2L3.24 6.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8z" />
+                        </svg>
+                        <span class="btn-label">Mode</span>
+                    </button>
+                    <button id="btn-pf" class="btn" style="opacity: 0.5;">
+                        PF
+                    </button>
+                    <button id="btn-down" class="btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7 10l5 5 5-5z" />
+                        </svg>
+                    </button>
+                    <button id="btn-up" class="btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7 14l5-5 5 5z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information & Graph Side -->
+        <div class="info-panel">
+            <h2 class="section-title">Monitorización en Tiempo Real</h2>
+            <div class="graph-container">
+                <canvas id="liveChart"></canvas>
+            </div>
+
+            <h2 class="section-title">Parámetros del Sistema</h2>
+            <div class="params-grid">
+                <div class="param-card">
+                    <div class="param-name">Banda Proporcional (P)</div>
+                    <div id="val-p" class="param-value">8.0 °C</div>
+                </div>
+                <div class="param-card">
+                    <div class="param-name">Integral (I)</div>
+                    <div id="val-i" class="param-value">233 s</div>
+                </div>
+                <div class="param-card">
+                    <div class="param-name">Derivativa (D)</div>
+                    <div id="val-d" class="param-value">40 s</div>
+                </div>
+                <div class="param-card">
+                    <div class="param-name">Salida (MV)</div>
+                    <div id="val-mv" class="param-value" style="color: var(--accent-orange);">0.0 %</div>
+                </div>
+                <div class="param-card">
+                    <div class="param-name">Modo Control</div>
+                    <div id="val-mode" class="param-value">PID</div>
+                </div>
+                <div class="param-card">
+                    <div class="param-name">Estado</div>
+                    <div id="val-status" class="param-value" style="color: var(--sv-color);">RUN</div>
+                </div>
+            </div>
+            <div class="instructions"
+                style="margin-top: 20px; font-size: 11px; color: var(--text-muted); line-height: 1.6;">
+                <p>• <b>Click [Level]</b> para entrar/salir del menú de ajuste (P, I, D).</p>
+                <p>• <b>Mantener [Level] 3s</b> para menú de configuración (Tipo sensor, Modo control).</p>
+                <p>• <b>[Up/Down]</b> para cambiar consigna (SV) o parámetros.</p>
+                <p>• <b>[Mode]</b> para navegar entre parámetros del menú.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

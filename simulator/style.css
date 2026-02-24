@@ -1,0 +1,315 @@
+:root {
+    --bg-color: #0d0d0f;
+    --controller-bg: #1e1e20;
+    --panel-bg: #121214;
+    --pv-color: #f0f4f8;
+    --sv-color: #00ff9d;
+    --pv-glow: rgba(240, 244, 248, 0.3);
+    --sv-glow: rgba(0, 255, 157, 0.3);
+    --btn-bg: #2a2a2d;
+    --btn-active: #3a3a3d;
+    --text-muted: #8e8e93;
+    --accent-red: #ff3b30;
+    --accent-orange: #ff9500;
+    --lcd-glow: rgba(0, 0, 0, 0.4);
+}
+
+@font-face {
+    font-family: 'Segment';
+    src: url('https://fonts.cdnfonts.com/s/14358/7-Segment.woff') format('woff');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.main-container {
+    display: flex;
+    gap: 40px;
+    max-width: 1200px;
+    width: 100%;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Controller Styling */
+.controller-wrapper {
+    perspective: 1000px;
+}
+
+.controller {
+    width: 320px;
+    background: var(--controller-bg);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transform: rotateX(5deg);
+    transition: transform 0.3s ease;
+}
+
+.controller:hover {
+    transform: rotateX(0deg);
+}
+
+.brand {
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 1px;
+}
+
+.model {
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.display-panel {
+    background: #050505;
+    border-radius: 4px;
+    padding: 15px;
+    position: relative;
+    border: 3px solid #111;
+    box-shadow:
+        inset 0 0 40px rgba(0, 0, 0, 1),
+        0 0 0 2px #222;
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.display-panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+.pv-group,
+.sv-group {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    position: relative;
+}
+
+.pv-group {
+    margin-bottom: 10px;
+}
+
+.label {
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--text-muted);
+}
+
+.pv-label {
+    top: 10px;
+}
+
+.sv-label {
+    top: 5px;
+}
+
+.display-value {
+    font-family: 'Segment', 'Roboto Mono', monospace;
+    font-weight: bold;
+    text-align: right;
+    width: 100%;
+    filter: blur(0.4px);
+}
+
+.pv-value {
+    font-size: 56px;
+    color: var(--pv-color);
+    text-shadow: 0 0 15px var(--pv-glow);
+    letter-spacing: 2px;
+}
+
+.sv-value {
+    font-size: 38px;
+    color: var(--sv-color);
+    text-shadow: 0 0 10px var(--sv-glow);
+    letter-spacing: 2px;
+}
+
+/* Indicators */
+.indicators {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.indicator {
+    font-size: 9px;
+    font-weight: bold;
+    color: #333;
+    padding: 2px 4px;
+    border-radius: 2px;
+    background: #1a1a1c;
+    transition: all 0.2s;
+}
+
+.indicator.active {
+    color: #fff;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.indicator.out1.active {
+    color: var(--accent-orange);
+}
+
+.indicator.alm1.active {
+    color: var(--accent-red);
+}
+
+.indicator.tune.active {
+    color: var(--sv-color);
+}
+
+/* Buttons */
+.controls {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    aspect-ratio: 1;
+    background: var(--btn-bg);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    box-shadow:
+        0 4px 0 #151517,
+        0 6px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.1s;
+    position: relative;
+    top: 0;
+}
+
+.btn:active {
+    top: 3px;
+    box-shadow:
+        0 1px 0 #151517,
+        0 2px 5px rgba(0, 0, 0, 0.3);
+    color: #fff;
+    background: var(--btn-active);
+}
+
+.btn-label {
+    position: absolute;
+    bottom: -18px;
+    font-size: 8px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Simulation Settings & Graph */
+.info-panel {
+    flex: 1;
+    min-width: 400px;
+    background: rgba(30, 30, 32, 0.5);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background: var(--sv-color);
+    border-radius: 2px;
+}
+
+.graph-container {
+    width: 100%;
+    height: 300px;
+    background: #000;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.params-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.param-card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.param-name {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.param-value {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-container {
+        gap: 20px;
+    }
+
+    .info-panel {
+        min-width: 100%;
+    }
+}
